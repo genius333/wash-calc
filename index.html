@@ -31,8 +31,7 @@
         }
 
         .acc {
-            background: rgba(30,41,59,0.7);
-            backdrop-filter: blur(10px);
+            background: rgba(30,41,59,0.92);
             border: 1px solid rgba(0,212,170,0.15);
             border-radius: 16px;
             margin-bottom: 12px;
@@ -58,8 +57,10 @@
             background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.2);
             color: #94a3b8; font-size: 13px; font-weight: 600; transition: all 0.15s;
         }
-        .seg-btn .seg-emoji { display: block; font-size: 22px; margin-bottom: 4px; }
+        .seg-btn .seg-emoji { display: block; margin: 0 auto 6px; height: 28px; }
+        .seg-btn .seg-emoji svg { height: 100%; width: auto; color: #94a3b8; transition: color 0.15s; }
         .seg-btn.active { background: rgba(0,212,170,0.15); border-color: #00d4aa; color: #00d4aa; }
+        .seg-btn.active .seg-emoji svg { color: #00d4aa; }
         .seg-btn:active { transform: scale(0.96); }
 
         .brand-input {
@@ -89,7 +90,6 @@
         .svc-price { font-size: 14px; font-weight: 700; color: #00d4aa; white-space: nowrap; }
         .svc-price.free { color: #64748b; font-weight: 500; }
 
-        /* === ЖУРНАЛ ДНЯ === */
         .log-empty { text-align: center; padding: 24px 12px; color: #64748b; font-size: 14px; }
         .log-item {
             background: rgba(15,23,42,0.6); border-radius: 12px; padding: 12px 14px;
@@ -110,10 +110,9 @@
         .log-day-total b { color: #00d4aa; font-size: 16px; }
         .log-clear { background: none; border: none; color: #ef4444; font-size: 13px; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
 
-        /* === НИЖНЯЯ ПАНЕЛЬ === */
         .total-card {
             position: fixed; left: 0; right: 0; bottom: 0;
-            background: rgba(15,23,42,0.95); backdrop-filter: blur(12px);
+            background: rgba(15,23,42,0.98);
             border-top: 1px solid rgba(0,212,170,0.2); padding: 12px 12px 18px;
             display: flex; align-items: center; gap: 10px; z-index: 50;
         }
@@ -207,10 +206,17 @@
     <div class="toast" id="toast"></div>
 
     <script>
+        // SVG-иконки машин (реалистичные силуэты)
+        const CAR_ICONS = {
+            sedan: `<svg viewBox="0 0 64 28" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M4 20c0-2 1-4 3-5l6-7c1-1 3-2 5-2h18c2 0 4 1 5 2l7 8c2 1 3 3 3 5v1H4v-2zm6 0a3 3 0 100 6 3 3 0 000-6zm38 0a3 3 0 100 6 3 3 0 000-6z"/></svg>`,
+            crossover: `<svg viewBox="0 0 64 30" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M3 22c0-2 1-4 3-5l5-9c1-2 3-3 5-3h22c2 0 4 1 5 3l6 9c2 1 3 3 3 5v1H3v-1zm7 0a3 3 0 100 6 3 3 0 000-6zm40 0a3 3 0 100 6 3 3 0 000-6z"/></svg>`,
+            jeep: `<svg viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M2 24V14c0-2 1-4 3-4h54c2 0 3 2 3 4v10H2zm4 0a4 4 0 100 8 4 4 0 000-8zm48 0a4 4 0 100 8 4 4 0 000-8zM8 14h48v4H8v-4z"/></svg>`
+        };
+
         const CAR_CLASSES = [
-            { id: 'sedan',    name: 'Легковой',  emoji: '🚗' },
-            { id: 'crossover',name: 'Кроссовер', emoji: '🚙' },
-            { id: 'jeep',     name: 'Джип',      emoji: '🚐' }
+            { id: 'sedan',    name: 'Легковой',  icon: CAR_ICONS.sedan },
+            { id: 'crossover',name: 'Кроссовер', icon: CAR_ICONS.crossover },
+            { id: 'jeep',     name: 'Джип',      icon: CAR_ICONS.jeep }
         ];
         const MAIN_SERVICES = [
             { id: 'standard',  name: 'Мойка стандарт',          prices: [600, 700, 800] },
@@ -244,10 +250,8 @@
         let log = [];
 
         function loadLog() {
-            try {
-                const d = localStorage.getItem(KEY_LOG);
-                log = d ? JSON.parse(d) : [];
-            } catch (e) { log = []; }
+            try { const d = localStorage.getItem(KEY_LOG); log = d ? JSON.parse(d) : []; }
+            catch (e) { log = []; }
         }
         function persistLog() {
             try { localStorage.setItem(KEY_LOG, JSON.stringify(log)); }
@@ -262,7 +266,7 @@
             CAR_CLASSES.forEach((c, i) => {
                 const btn = document.createElement('div');
                 btn.className = 'seg-btn' + (i === carClass ? ' active' : '');
-                btn.innerHTML = `<span class="seg-emoji">${c.emoji}</span>${c.name}`;
+                btn.innerHTML = `<span class="seg-emoji">${c.icon}</span>${c.name}`;
                 btn.onclick = () => { carClass = i; localStorage.setItem(KEY_CLASS, String(i)); renderAll(); };
                 row.appendChild(btn);
             });
@@ -285,7 +289,9 @@
                     if (type === 'main') selectedMain = (selectedMain === s.id) ? null : s.id;
                     else if (type === 'addon') selectedAddons.has(s.id) ? selectedAddons.delete(s.id) : selectedAddons.add(s.id);
                     else selectedMarks.has(s.id) ? selectedMarks.delete(s.id) : selectedMarks.add(s.id);
-                    renderAll();
+                    renderTotal();
+                    renderServiceList('mainList', MAIN_SERVICES, 'main');
+                    renderServiceList('addonList', [...ADDON_SERVICES, ...MARK_SERVICES], 'mixed');
                 };
                 box.appendChild(row);
             });
@@ -348,13 +354,16 @@
 
         function resetCar() {
             selectedMain = null; selectedAddons.clear(); selectedMarks.clear();
-            renderAll();
+            renderServiceList('mainList', MAIN_SERVICES, 'main');
+            renderServiceList('addonList', [...ADDON_SERVICES, ...MARK_SERVICES], 'mixed');
+            renderTotal();
             showToast('🚗 Новая машина');
         }
 
         function saveToLog() {
             if (!selectedMain && selectedAddons.size === 0 && selectedMarks.size === 0) {
-                showToast('Ничего не выбрано', true); return;
+                showToast('⚠️ Сначала выбери услугу', true);
+                return;
             }
             const entry = {
                 id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
@@ -368,11 +377,16 @@
             };
             log.push(entry);
             persistLog();
-            selectedMain = null; selectedAddons.clear(); selectedMarks.clear();
-            renderAll();
+            selectedMain = null;
+            selectedAddons.clear();
+            selectedMarks.clear();
+            renderServiceList('mainList', MAIN_SERVICES, 'main');
+            renderServiceList('addonList', [...ADDON_SERVICES, ...MARK_SERVICES], 'mixed');
+            renderTotal();
+            renderLog();
             const acc = document.querySelector('[data-acc="4"]');
             if (acc) acc.classList.add('open');
-            showToast('💾 Сохранено в журнал дня');
+            showToast('💾 Сохранено! Готов к следующей машине');
         }
 
         function deleteLogEntry(id) {
