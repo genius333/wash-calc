@@ -51,15 +51,21 @@
         .acc.open .acc-body { max-height: 3000px; }
         .acc-inner { padding: 0 18px 18px; }
 
+        /* === Статичный блок «Вид ТС» — всегда открыт, не сворачивается === */
+        .acc.static .acc-head { cursor: default; justify-content: flex-start; }
+        .acc.static .acc-head:active { background: transparent; }
+        .acc.static .acc-body { max-height: none; overflow: visible; }
+
         .seg-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
         .seg-btn {
             padding: 8px 6px; text-align: center; border-radius: 12px; cursor: pointer;
             background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.2);
             color: #94a3b8; font-size: 13px; font-weight: 600; transition: all 0.15s;
         }
-        .seg-btn .seg-emoji { display: block; margin: 0 auto 6px; width: 72px; height: 72px; }
+        /* Прямоугольное окно под пропорции машины — целиком, без обрезки */
+        .seg-btn .seg-emoji { display: block; width: 100%; height: 62px; margin-bottom: 6px; }
         .seg-btn .seg-emoji img {
-            width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block;
+            width: 100%; height: 100%; object-fit: contain; border-radius: 10px; display: block;
             background: #0f172a;
         }
         .seg-btn.active { background: rgba(0,212,170,0.15); border-color: #00d4aa; color: #00d4aa; }
@@ -148,10 +154,10 @@
         <h1>WashCalc</h1>
     </div>
 
-    <div class="acc open" data-acc="1">
-        <div class="acc-head" onclick="toggleAcc(this)">
+    <!-- Блок «Вид ТС» — всегда открыт, без сворачивания -->
+    <div class="acc static open" data-acc="1">
+        <div class="acc-head">
             <span>🚗 Вид ТС</span>
-            <span class="acc-arrow">▼</span>
         </div>
         <div class="acc-body"><div class="acc-inner">
             <div class="seg-row" id="classRow"></div>
