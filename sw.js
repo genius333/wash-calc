@@ -1,4 +1,4 @@
-const CACHE_NAME = 'washcalc-v1';
+const CACHE_NAME = 'washcalc-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-2048.png'];
 
 self.addEventListener('install', (e) => {
@@ -16,11 +16,22 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+    const url = new URL(e.request.url);
+    if (e.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+        e.respondWith(
+            fetch(e.request).then((res) => {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+                return res;
+            }).catch(() => caches.match('./index.html'))
+        );
+        return;
+    }
     e.respondWith(
         caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
             return res;
-        }).catch(() => caches.match('./index.html')))
+        }))
     );
 });
