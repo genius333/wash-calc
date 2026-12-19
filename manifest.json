@@ -1,0 +1,12 @@
+{
+  "name": "WashCalc — Калькулятор мойки",
+  "short_name": "WashCalc",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icon-2048.png", "sizes": "2048x2048", "type": "image/png", "purpose": "any" }
+  ]
+}
