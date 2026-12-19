@@ -1,5 +1,5 @@
-const CACHE_NAME = 'washcalc-v2';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-2048.png'];
+const CACHE_NAME = 'washcalc-v4';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-2048.png', './sedan.png', './crossover.png', './jeep.png'];
 
 self.addEventListener('install', (e) => {
     e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
