@@ -46,17 +46,10 @@
             font-size: 16px; font-weight: 600; color: #00d4aa;
         }
         .acc-head:active { background: rgba(0,212,170,0.05); }
-        .acc-arrow {
-            transition: transform 0.25s;
-            font-size: 14px; color: #00d4aa;
-        }
+        .acc-arrow { transition: transform 0.25s; font-size: 14px; color: #00d4aa; }
         .acc.open .acc-arrow { transform: rotate(180deg); }
-        .acc-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
-        .acc.open .acc-body { max-height: 2000px; }
+        .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .acc.open .acc-body { max-height: 3000px; }
         .acc-inner { padding: 0 18px 18px; }
 
         .seg-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -70,14 +63,9 @@
         .seg-btn:active { transform: scale(0.96); }
 
         .brand-input {
-            width: 100%;
-            padding: 12px 14px;
-            background: rgba(15,23,42,0.6);
-            border: 1px solid rgba(148,163,184,0.2);
-            border-radius: 10px;
-            color: #e2e8f0;
-            font-size: 15px;
-            transition: all 0.2s;
+            width: 100%; padding: 12px 14px;
+            background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.2);
+            border-radius: 10px; color: #e2e8f0; font-size: 15px; transition: all 0.2s;
         }
         .brand-input:focus { outline: none; border-color: #00d4aa; background: rgba(15,23,42,0.8); }
         .brand-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; font-weight: 500; }
@@ -101,23 +89,46 @@
         .svc-price { font-size: 14px; font-weight: 700; color: #00d4aa; white-space: nowrap; }
         .svc-price.free { color: #64748b; font-weight: 500; }
 
+        /* === ЖУРНАЛ ДНЯ === */
+        .log-empty { text-align: center; padding: 24px 12px; color: #64748b; font-size: 14px; }
+        .log-item {
+            background: rgba(15,23,42,0.6); border-radius: 12px; padding: 12px 14px;
+            border-left: 3px solid #00d4aa; margin-bottom: 8px;
+        }
+        .log-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .log-car { font-size: 14px; font-weight: 700; color: #e2e8f0; }
+        .log-sum { font-size: 15px; font-weight: 800; color: #00d4aa; }
+        .log-time { font-size: 11px; color: #64748b; margin-left: 6px; font-weight: 500; }
+        .log-svc { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+        .log-del {
+            background: rgba(239,68,68,0.15); border: none; color: #ef4444;
+            width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px; flex-shrink: 0;
+        }
+        .log-del:active { background: rgba(239,68,68,0.3); }
+        .log-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,212,170,0.15); }
+        .log-day-total { font-size: 14px; color: #94a3b8; }
+        .log-day-total b { color: #00d4aa; font-size: 16px; }
+        .log-clear { background: none; border: none; color: #ef4444; font-size: 13px; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
+
+        /* === НИЖНЯЯ ПАНЕЛЬ === */
         .total-card {
             position: fixed; left: 0; right: 0; bottom: 0;
             background: rgba(15,23,42,0.95); backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(0,212,170,0.2); padding: 14px 16px 20px;
-            display: flex; align-items: center; gap: 12px; z-index: 50;
+            border-top: 1px solid rgba(0,212,170,0.2); padding: 12px 12px 18px;
+            display: flex; align-items: center; gap: 10px; z-index: 50;
         }
-        .total-info { flex: 1; }
-        .total-label { font-size: 12px; color: #94a3b8; }
-        .total-value { font-size: 26px; font-weight: 800; color: #00d4aa; }
-        .total-btns { display: flex; gap: 8px; }
+        .total-info { flex-shrink: 0; }
+        .total-label { font-size: 11px; color: #94a3b8; }
+        .total-value { font-size: 24px; font-weight: 800; color: #00d4aa; }
+        .total-btns { display: flex; gap: 8px; flex: 1; justify-content: flex-end; flex-wrap: wrap; }
         .btn {
-            padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-            cursor: pointer; border: none; transition: transform 0.15s;
+            padding: 11px 12px; border-radius: 12px; font-size: 13px; font-weight: 700;
+            cursor: pointer; border: none; transition: transform 0.15s; white-space: nowrap;
         }
         .btn:active { transform: scale(0.95); }
-        .btn-copy { background: linear-gradient(135deg,#00d4aa 0%,#00b894 100%); color: #0f172a; }
+        .btn-save { background: linear-gradient(135deg,#00d4aa 0%,#00b894 100%); color: #0f172a; }
         .btn-reset { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+        .btn-copy { background: rgba(0,212,170,0.12); color: #00d4aa; border: 1px solid rgba(0,212,170,0.3); }
 
         .toast {
             position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(100px);
@@ -143,7 +154,7 @@
         <div class="acc-body"><div class="acc-inner">
             <div class="seg-row" id="classRow"></div>
             <label class="brand-label">Марка авто</label>
-            <input type="text" id="brandInput" class="brand-input" placeholder="Например: Toyota Camry">
+            <input type="text" id="brandInput" class="brand-input" placeholder="Например: Lada Granta">
         </div></div>
     </div>
 
@@ -167,6 +178,20 @@
         </div></div>
     </div>
 
+    <div class="acc" data-acc="4">
+        <div class="acc-head" onclick="toggleAcc(this)">
+            <span>📅 Сегодня <span id="logCount" style="color:#94a3b8;font-weight:500;">(0)</span></span>
+            <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+            <div id="logList"></div>
+            <div class="log-foot" id="logFoot" style="display:none;">
+                <div class="log-day-total">Итого за день: <b id="dayTotal">0 ₽</b></div>
+                <button class="log-clear" onclick="clearDay()">Очистить день</button>
+            </div>
+        </div></div>
+    </div>
+
     <div class="total-card">
         <div class="total-info">
             <div class="total-label">Итого за машину</div>
@@ -175,6 +200,7 @@
         <div class="total-btns">
             <button class="btn btn-reset" onclick="resetCar()">Новая</button>
             <button class="btn btn-copy" onclick="copyForAdmin()">📋 Админу</button>
+            <button class="btn btn-save" onclick="saveToLog()">💾 Сохранить</button>
         </div>
     </div>
 
@@ -206,6 +232,8 @@
 
         const KEY_CLASS = 'washcalc_class';
         const KEY_BRAND = 'washcalc_brand';
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const KEY_LOG = 'washcalc_log_' + todayKey;
 
         let carClass = parseInt(localStorage.getItem(KEY_CLASS)) || 0;
         if (carClass < 0 || carClass > 2) carClass = 0;
@@ -213,11 +241,20 @@
         let selectedMain = null;
         let selectedAddons = new Set();
         let selectedMarks = new Set();
+        let log = [];
 
-        function toggleAcc(headEl) {
-            const acc = headEl.parentElement;
-            acc.classList.toggle('open');
+        function loadLog() {
+            try {
+                const d = localStorage.getItem(KEY_LOG);
+                log = d ? JSON.parse(d) : [];
+            } catch (e) { log = []; }
         }
+        function persistLog() {
+            try { localStorage.setItem(KEY_LOG, JSON.stringify(log)); }
+            catch (e) { showToast('Ошибка сохранения журнала', true); }
+        }
+
+        function toggleAcc(headEl) { headEl.parentElement.classList.toggle('open'); }
 
         function renderClasses() {
             const row = document.getElementById('classRow');
@@ -237,28 +274,17 @@
             services.forEach(s => {
                 const row = document.createElement('div');
                 let checked, priceText;
-                if (type === 'main') {
-                    checked = selectedMain === s.id;
-                    priceText = s.prices[carClass] + ' ₽';
-                } else if (type === 'addon') {
-                    checked = selectedAddons.has(s.id);
-                    priceText = s.prices[carClass] + ' ₽';
-                } else {
-                    checked = selectedMarks.has(s.id);
-                    priceText = 'отм.';
-                }
+                if (type === 'main') { checked = selectedMain === s.id; priceText = s.prices[carClass] + ' ₽'; }
+                else if (type === 'addon') { checked = selectedAddons.has(s.id); priceText = s.prices[carClass] + ' ₽'; }
+                else { checked = selectedMarks.has(s.id); priceText = 'отм.'; }
                 row.className = 'svc-row ' + (type === 'main' ? 'radio' : '') + (checked ? ' checked' : '');
                 row.innerHTML = `<div class="svc-box">${checked ? '✓' : ''}</div>` +
                     `<div class="svc-name">${s.name}</div>` +
                     `<div class="svc-price ${type === 'mark' ? 'free' : ''}">${priceText}</div>`;
                 row.onclick = () => {
-                    if (type === 'main') {
-                        selectedMain = (selectedMain === s.id) ? null : s.id;
-                    } else if (type === 'addon') {
-                        selectedAddons.has(s.id) ? selectedAddons.delete(s.id) : selectedAddons.add(s.id);
-                    } else {
-                        selectedMarks.has(s.id) ? selectedMarks.delete(s.id) : selectedMarks.add(s.id);
-                    }
+                    if (type === 'main') selectedMain = (selectedMain === s.id) ? null : s.id;
+                    else if (type === 'addon') selectedAddons.has(s.id) ? selectedAddons.delete(s.id) : selectedAddons.add(s.id);
+                    else selectedMarks.has(s.id) ? selectedMarks.delete(s.id) : selectedMarks.add(s.id);
                     renderAll();
                 };
                 box.appendChild(row);
@@ -277,56 +303,124 @@
             document.getElementById('totalValue').textContent = calcTotal().toLocaleString('ru-RU') + ' ₽';
         }
 
+        function renderLog() {
+            const box = document.getElementById('logList');
+            const foot = document.getElementById('logFoot');
+            const count = document.getElementById('logCount');
+            count.textContent = '(' + log.length + ')';
+            if (!log.length) {
+                box.innerHTML = '<div class="log-empty">Пока нет сохранённых машин за сегодня.<br>Отметь услуги → нажми «💾 Сохранить».</div>';
+                foot.style.display = 'none';
+                return;
+            }
+            box.innerHTML = log.map(e => {
+                const cls = CAR_CLASSES[e.carClass] ? CAR_CLASSES[e.carClass].name : '';
+                const brandTxt = e.brand ? ' — ' + e.brand : '';
+                const svcNames = [];
+                const main = MAIN_SERVICES.find(s => s.id === e.main);
+                if (main) svcNames.push(main.name);
+                e.addons.forEach(id => { const s = ADDON_SERVICES.find(x => x.id === id); if (s) svcNames.push(s.name); });
+                e.marks.forEach(id => { const s = MARK_SERVICES.find(x => x.id === id); if (s) svcNames.push('✓ ' + s.name); });
+                const time = new Date(e.time).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+                return `<div class="log-item">
+                    <div class="log-top">
+                        <div class="log-car">${cls}${brandTxt}<span class="log-time">${time}</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <div class="log-sum">${e.total.toLocaleString('ru-RU')} ₽</div>
+                            <button class="log-del" onclick="deleteLogEntry('${e.id}')">✕</button>
+                        </div>
+                    </div>
+                    <div class="log-svc">${svcNames.join(' · ')}</div>
+                </div>`;
+            }).join('');
+            foot.style.display = 'flex';
+            const daySum = log.reduce((s, e) => s + e.total, 0);
+            document.getElementById('dayTotal').textContent = daySum.toLocaleString('ru-RU') + ' ₽';
+        }
+
         function renderAll() {
             renderClasses();
             renderServiceList('mainList', MAIN_SERVICES, 'main');
             renderServiceList('addonList', [...ADDON_SERVICES, ...MARK_SERVICES], 'mixed');
             renderTotal();
+            renderLog();
         }
 
         function resetCar() {
-            selectedMain = null;
-            selectedAddons.clear();
-            selectedMarks.clear();
+            selectedMain = null; selectedAddons.clear(); selectedMarks.clear();
             renderAll();
             showToast('🚗 Новая машина');
         }
 
+        function saveToLog() {
+            if (!selectedMain && selectedAddons.size === 0 && selectedMarks.size === 0) {
+                showToast('Ничего не выбрано', true); return;
+            }
+            const entry = {
+                id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
+                carClass: carClass,
+                brand: brand.trim(),
+                main: selectedMain,
+                addons: [...selectedAddons],
+                marks: [...selectedMarks],
+                total: calcTotal(),
+                time: new Date().toISOString()
+            };
+            log.push(entry);
+            persistLog();
+            selectedMain = null; selectedAddons.clear(); selectedMarks.clear();
+            renderAll();
+            const acc = document.querySelector('[data-acc="4"]');
+            if (acc) acc.classList.add('open');
+            showToast('💾 Сохранено в журнал дня');
+        }
+
+        function deleteLogEntry(id) {
+            if (!confirm('Удалить эту запись?')) return;
+            log = log.filter(e => e.id !== id);
+            persistLog();
+            renderLog();
+        }
+
+        function clearDay() {
+            if (!confirm('Очистить весь журнал за сегодня?')) return;
+            log = [];
+            persistLog();
+            renderLog();
+            showToast('Журнал очищен');
+        }
+
         function buildAdminText() {
             const lines = [];
-            const brandText = brand.trim();
-            lines.push('🚗 ' + CAR_CLASSES[carClass].name + (brandText ? ' — ' + brandText : ''));
-            const main = MAIN_SERVICES.find(s => s.id === selectedMain);
-            if (main) lines.push('• ' + main.name);
-            ADDON_SERVICES.forEach(s => {
-                if (selectedAddons.has(s.id)) lines.push('+ ' + s.name);
-            });
-            MARK_SERVICES.forEach(s => {
-                if (selectedMarks.has(s.id)) lines.push('✓ ' + s.name);
+            lines.push('📋 Отчёт за ' + new Date().toLocaleDateString('ru-RU'));
+            log.forEach((e, i) => {
+                const cls = CAR_CLASSES[e.carClass] ? CAR_CLASSES[e.carClass].name : '';
+                const brandTxt = e.brand ? ' — ' + e.brand : '';
+                lines.push('');
+                lines.push((i + 1) + '. ' + cls + brandTxt);
+                const main = MAIN_SERVICES.find(s => s.id === e.main);
+                if (main) lines.push('   • ' + main.name);
+                e.addons.forEach(id => { const s = ADDON_SERVICES.find(x => x.id === id); if (s) lines.push('   + ' + s.name); });
+                e.marks.forEach(id => { const s = MARK_SERVICES.find(x => x.id === id); if (s) lines.push('   ✓ ' + s.name); });
             });
             return lines.join('\n');
         }
 
         function copyForAdmin() {
+            if (!log.length) { showToast('Журнал пуст — сначала сохрани машину', true); return; }
             const text = buildAdminText();
-            if (!selectedMain && selectedAddons.size === 0 && selectedMarks.size === 0) {
-                showToast('Ничего не выбрано', true);
-                return;
-            }
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text)
-                    .then(() => showToast('📋 Скопировано для админа'))
+                    .then(() => showToast('📋 Скопирован отчёт за день'))
                     .catch(() => fallbackCopy(text));
-            } else {
-                fallbackCopy(text);
-            }
+            } else { fallbackCopy(text); }
         }
 
         function fallbackCopy(text) {
             const ta = document.createElement('textarea');
             ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
             document.body.appendChild(ta); ta.focus(); ta.select();
-            try { document.execCommand('copy'); showToast('📋 Скопировано для админа'); }
+            try { document.execCommand('copy'); showToast('📋 Скопирован отчёт за день'); }
             catch (e) { showToast('Не удалось скопировать', true); }
             document.body.removeChild(ta);
         }
@@ -342,10 +436,10 @@
 
         document.getElementById('brandInput').value = brand;
         document.getElementById('brandInput').addEventListener('input', (e) => {
-            brand = e.target.value;
-            localStorage.setItem(KEY_BRAND, brand);
+            brand = e.target.value; localStorage.setItem(KEY_BRAND, brand);
         });
 
+        loadLog();
         renderAll();
 
         if ('serviceWorker' in navigator) {
