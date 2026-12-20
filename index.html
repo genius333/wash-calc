@@ -116,7 +116,6 @@
             cursor: pointer; display: none;
         }
         .photo-btn.has-photo .photo-remove { display: block; }
-        .photo-btn input[type="file"] { display: none; }
 
         .log-empty { text-align: center; padding: 24px 12px; color: #64748b; font-size: 14px; }
         .log-item {
@@ -230,20 +229,20 @@
         <div class="acc-body"><div class="acc-inner">
             <label class="brand-label">Сфоткай вещи, если нужно (необязательно)</label>
             <div class="photo-row">
-                <label class="photo-btn" id="photoBtnTrunk">
+                <div class="photo-btn" id="photoBtnTrunk" onclick="document.getElementById('fileTrunk').click()">
                     <span class="photo-label">🚗 Багажник</span>
                     <span class="photo-placeholder" id="phTrunk">📷</span>
                     <img class="photo-thumb" id="thumbTrunk" style="display:none;">
                     <button class="photo-remove" onclick="removePhoto(event, 'trunk')">✕</button>
-                    <input type="file" accept="image/*" capture="environment" onchange="handlePhoto(event, 'trunk')">
-                </label>
-                <label class="photo-btn" id="photoBtnCabin">
+                    <input type="file" id="fileTrunk" accept="image/*" capture="environment" onchange="handlePhoto(event, 'trunk')" style="display:none;">
+                </div>
+                <div class="photo-btn" id="photoBtnCabin" onclick="document.getElementById('fileCabin').click()">
                     <span class="photo-label">🛋️ Салон</span>
                     <span class="photo-placeholder" id="phCabin">📷</span>
                     <img class="photo-thumb" id="thumbCabin" style="display:none;">
                     <button class="photo-remove" onclick="removePhoto(event, 'cabin')">✕</button>
-                    <input type="file" accept="image/*" capture="environment" onchange="handlePhoto(event, 'cabin')">
-                </label>
+                    <input type="file" id="fileCabin" accept="image/*" capture="environment" onchange="handlePhoto(event, 'cabin')" style="display:none;">
+                </div>
             </div>
         </div></div>
     </div>
@@ -418,7 +417,7 @@
             thumb.src = '';
             ph.style.display = 'block';
             btn.classList.remove('has-photo');
-            btn.querySelector('input[type="file"]').value = '';
+            document.getElementById('file' + capitalize(type)).value = '';
         }
 
         function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -555,7 +554,7 @@
                 thumb.src = '';
                 ph.style.display = 'block';
                 btn.classList.remove('has-photo');
-                btn.querySelector('input[type="file"]').value = '';
+                document.getElementById('file' + capitalize(type)).value = '';
             });
         }
 
