@@ -48,7 +48,7 @@
         .acc-arrow { transition: transform 0.25s; font-size: 14px; color: #00d4aa; }
         .acc.open .acc-arrow { transform: rotate(180deg); }
         .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-        .acc.open .acc-body { max-height: 3000px; }
+        .acc.open .acc-body { max-height: 5000px; }
         .acc-inner { padding: 0 18px 18px; }
 
         .acc.static .acc-head { cursor: default; justify-content: flex-start; }
@@ -97,6 +97,27 @@
         .svc-price { font-size: 14px; font-weight: 700; color: #00d4aa; white-space: nowrap; }
         .svc-price.free { color: #64748b; font-weight: 500; }
 
+        .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .photo-btn {
+            background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.2);
+            border-radius: 12px; padding: 12px; text-align: center; cursor: pointer;
+            transition: all 0.15s; position: relative; min-height: 120px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .photo-btn:active { transform: scale(0.97); }
+        .photo-btn.has-photo { border-color: #00d4aa; background: rgba(0,212,170,0.08); }
+        .photo-btn .photo-label { font-size: 13px; font-weight: 600; color: #94a3b8; margin-bottom: 6px; }
+        .photo-btn .photo-thumb { width: 100%; height: 80px; object-fit: cover; border-radius: 8px; display: block; }
+        .photo-btn .photo-placeholder { font-size: 28px; color: #64748b; }
+        .photo-btn .photo-remove {
+            position: absolute; top: 4px; right: 4px;
+            background: rgba(239,68,68,0.9); color: white; border: none;
+            width: 24px; height: 24px; border-radius: 50%; font-size: 12px;
+            cursor: pointer; display: none;
+        }
+        .photo-btn.has-photo .photo-remove { display: block; }
+        .photo-btn input[type="file"] { display: none; }
+
         .log-empty { text-align: center; padding: 24px 12px; color: #64748b; font-size: 14px; }
         .log-item {
             background: rgba(15,23,42,0.6); border-radius: 12px; padding: 12px 14px;
@@ -107,6 +128,12 @@
         .log-sum { font-size: 15px; font-weight: 800; color: #00d4aa; }
         .log-time { font-size: 11px; color: #64748b; margin-left: 6px; font-weight: 500; }
         .log-svc { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+        .log-photos { display: flex; gap: 6px; margin-top: 8px; }
+        .log-photo-thumb {
+            width: 60px; height: 60px; object-fit: cover; border-radius: 6px;
+            border: 1px solid rgba(0,212,170,0.3); cursor: pointer;
+        }
+        .log-photo-thumb:active { transform: scale(1.05); }
         .log-del {
             background: rgba(239,68,68,0.15); border: none; color: #ef4444;
             width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px; flex-shrink: 0;
@@ -144,6 +171,18 @@
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .toast.error { background: #ef4444; color: white; }
+
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            display: none; align-items: center; justify-content: center; z-index: 200;
+        }
+        .lightbox.show { display: flex; }
+        .lightbox img { max-width: 95%; max-height: 95%; border-radius: 12px; }
+        .lightbox-close {
+            position: absolute; top: 16px; right: 16px;
+            background: rgba(255,255,255,0.15); color: white; border: none;
+            width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -183,6 +222,32 @@
         </div></div>
     </div>
 
+    <div class="acc" data-acc="5">
+        <div class="acc-head" onclick="toggleAcc(this)">
+            <span>📸 Фото вещей</span>
+            <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body"><div class="acc-inner">
+            <label class="brand-label">Сфоткай вещи, если нужно (необязательно)</label>
+            <div class="photo-row">
+                <label class="photo-btn" id="photoBtnTrunk">
+                    <span class="photo-label">🚗 Багажник</span>
+                    <span class="photo-placeholder" id="phTrunk">📷</span>
+                    <img class="photo-thumb" id="thumbTrunk" style="display:none;">
+                    <button class="photo-remove" onclick="removePhoto(event, 'trunk')">✕</button>
+                    <input type="file" accept="image/*" capture="environment" onchange="handlePhoto(event, 'trunk')">
+                </label>
+                <label class="photo-btn" id="photoBtnCabin">
+                    <span class="photo-label">🛋️ Салон</span>
+                    <span class="photo-placeholder" id="phCabin">📷</span>
+                    <img class="photo-thumb" id="thumbCabin" style="display:none;">
+                    <button class="photo-remove" onclick="removePhoto(event, 'cabin')">✕</button>
+                    <input type="file" accept="image/*" capture="environment" onchange="handlePhoto(event, 'cabin')">
+                </label>
+            </div>
+        </div></div>
+    </div>
+
     <div class="acc" data-acc="4">
         <div class="acc-head" onclick="toggleAcc(this)">
             <span>📅 Сегодня <span id="logCount" style="color:#94a3b8;font-weight:500;">(0)</span></span>
@@ -210,6 +275,11 @@
     </div>
 
     <div class="toast" id="toast"></div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close">✕</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
 
     <script>
         const CAR_CLASSES = [
@@ -240,6 +310,8 @@
         const KEY_BRAND = 'washcalc_brand';
         const todayKey = new Date().toISOString().slice(0, 10);
         const KEY_LOG = 'washcalc_log_' + todayKey;
+        const DB_NAME = 'washcalc_photos_v1';
+        const STORE_NAME = 'photos';
 
         let carClass = parseInt(localStorage.getItem(KEY_CLASS)) || 0;
         if (carClass < 0 || carClass > 2) carClass = 0;
@@ -248,6 +320,108 @@
         let selectedAddons = new Set();
         let selectedMarks = new Set();
         let log = [];
+        let db = null;
+        let currentPhotos = { trunk: null, cabin: null };
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const d = e.target.result;
+                    if (!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME);
+                };
+                req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+                req.onerror = (e) => reject(e);
+            });
+        }
+        function dbPut(key, value) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).put(value, key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e);
+            });
+        }
+        function dbGet(key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const req = tx.objectStore(STORE_NAME).get(key);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = (e) => reject(e);
+            });
+        }
+        function dbDelete(key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).delete(key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e);
+            });
+        }
+
+        function compressImage(file, maxSize = 800, quality = 0.7) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > height && width > maxSize) {
+                            height = (height * maxSize) / width;
+                            width = maxSize;
+                        } else if (height > maxSize) {
+                            width = (width * maxSize) / height;
+                            height = maxSize;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width; canvas.height = height;
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePhoto(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImage(file);
+                currentPhotos[type] = compressed;
+                showPhotoPreview(type, compressed);
+                showToast('📷 Фото сохранено');
+            } catch (e) {
+                showToast('Ошибка фото', true);
+            }
+        }
+
+        function showPhotoPreview(type, dataUrl) {
+            const thumb = document.getElementById('thumb' + capitalize(type));
+            const ph = document.getElementById('ph' + capitalize(type));
+            const btn = document.getElementById('photoBtn' + capitalize(type));
+            thumb.src = dataUrl;
+            thumb.style.display = 'block';
+            ph.style.display = 'none';
+            btn.classList.add('has-photo');
+        }
+
+        function removePhoto(event, type) {
+            event.preventDefault();
+            event.stopPropagation();
+            currentPhotos[type] = null;
+            const thumb = document.getElementById('thumb' + capitalize(type));
+            const ph = document.getElementById('ph' + capitalize(type));
+            const btn = document.getElementById('photoBtn' + capitalize(type));
+            thumb.style.display = 'none';
+            thumb.src = '';
+            ph.style.display = 'block';
+            btn.classList.remove('has-photo');
+            btn.querySelector('input[type="file"]').value = '';
+        }
+
+        function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
         function loadLog() {
             try { const d = localStorage.getItem(KEY_LOG); log = d ? JSON.parse(d) : []; }
@@ -309,7 +483,7 @@
             document.getElementById('totalValue').textContent = calcTotal().toLocaleString('ru-RU') + ' ₽';
         }
 
-        function renderLog() {
+        async function renderLog() {
             const box = document.getElementById('logList');
             const foot = document.getElementById('logFoot');
             const count = document.getElementById('logCount');
@@ -319,7 +493,8 @@
                 foot.style.display = 'none';
                 return;
             }
-            box.innerHTML = log.map(e => {
+            let html = '';
+            for (const e of log) {
                 const cls = CAR_CLASSES[e.carClass] ? CAR_CLASSES[e.carClass].name : '';
                 const brandTxt = e.brand ? ' — ' + e.brand : '';
                 const svcNames = [];
@@ -328,7 +503,14 @@
                 e.addons.forEach(id => { const s = ADDON_SERVICES.find(x => x.id === id); if (s) svcNames.push(s.name); });
                 e.marks.forEach(id => { const s = MARK_SERVICES.find(x => x.id === id); if (s) svcNames.push('✓ ' + s.name); });
                 const time = new Date(e.time).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
-                return `<div class="log-item">
+                let photosHtml = '';
+                if (e.photos) {
+                    photosHtml = '<div class="log-photos">';
+                    if (e.photos.trunk) photosHtml += `<img class="log-photo-thumb" src="${e.photos.trunk}" onclick="openLightbox('${e.photos.trunk}')" alt="Багажник">`;
+                    if (e.photos.cabin) photosHtml += `<img class="log-photo-thumb" src="${e.photos.cabin}" onclick="openLightbox('${e.photos.cabin}')" alt="Салон">`;
+                    photosHtml += '</div>';
+                }
+                html += `<div class="log-item">
                     <div class="log-top">
                         <div class="log-car">${cls}${brandTxt}<span class="log-time">${time}</span></div>
                         <div style="display:flex;align-items:center;gap:8px;">
@@ -337,8 +519,10 @@
                         </div>
                     </div>
                     <div class="log-svc">${svcNames.join(' · ')}</div>
+                    ${photosHtml}
                 </div>`;
-            }).join('');
+            }
+            box.innerHTML = html;
             foot.style.display = 'flex';
             const daySum = log.reduce((s, e) => s + e.total, 0);
             document.getElementById('dayTotal').textContent = daySum.toLocaleString('ru-RU') + ' ₽';
@@ -354,53 +538,78 @@
 
         function resetCar() {
             selectedMain = null; selectedAddons.clear(); selectedMarks.clear();
+            currentPhotos = { trunk: null, cabin: null };
+            clearPhotoUI();
             renderServiceList('mainList', MAIN_SERVICES, 'main');
             renderServiceList('addonList', [...ADDON_SERVICES, ...MARK_SERVICES], 'mixed');
             renderTotal();
             showToast('🚗 Новая машина');
         }
 
-        function saveToLog() {
+        function clearPhotoUI() {
+            ['trunk', 'cabin'].forEach(type => {
+                const thumb = document.getElementById('thumb' + capitalize(type));
+                const ph = document.getElementById('ph' + capitalize(type));
+                const btn = document.getElementById('photoBtn' + capitalize(type));
+                thumb.style.display = 'none';
+                thumb.src = '';
+                ph.style.display = 'block';
+                btn.classList.remove('has-photo');
+                btn.querySelector('input[type="file"]').value = '';
+            });
+        }
+
+        async function saveToLog() {
             if (!selectedMain && selectedAddons.size === 0 && selectedMarks.size === 0) {
                 showToast('⚠️ Сначала выбери услугу', true);
                 return;
             }
+            const entryId = Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
             const entry = {
-                id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
+                id: entryId,
                 carClass: carClass,
                 brand: brand.trim(),
                 main: selectedMain,
                 addons: [...selectedAddons],
                 marks: [...selectedMarks],
+                photos: { trunk: currentPhotos.trunk, cabin: currentPhotos.cabin },
                 total: calcTotal(),
                 time: new Date().toISOString()
             };
+            if (currentPhotos.trunk) await dbPut(entryId + '_trunk', currentPhotos.trunk);
+            if (currentPhotos.cabin) await dbPut(entryId + '_cabin', currentPhotos.cabin);
             log.push(entry);
             persistLog();
-            selectedMain = null;
-            selectedAddons.clear();
-            selectedMarks.clear();
+            selectedMain = null; selectedAddons.clear(); selectedMarks.clear();
+            currentPhotos = { trunk: null, cabin: null };
+            clearPhotoUI();
             renderServiceList('mainList', MAIN_SERVICES, 'main');
             renderServiceList('addonList', [...ADDON_SERVICES, ...MARK_SERVICES], 'mixed');
             renderTotal();
-            renderLog();
+            await renderLog();
             const acc = document.querySelector('[data-acc="4"]');
             if (acc) acc.classList.add('open');
             showToast('💾 Сохранено! Готов к следующей машине');
         }
 
-        function deleteLogEntry(id) {
-            if (!confirm('Удалить эту запись?')) return;
+        async function deleteLogEntry(id) {
+            if (!confirm('Удалить эту запись? Фото тоже удалятся.')) return;
             log = log.filter(e => e.id !== id);
             persistLog();
-            renderLog();
+            await dbDelete(id + '_trunk');
+            await dbDelete(id + '_cabin');
+            await renderLog();
         }
 
-        function clearDay() {
-            if (!confirm('Очистить весь журнал за сегодня?')) return;
+        async function clearDay() {
+            if (!confirm('Очистить весь журнал за сегодня? Все фото тоже удалятся.')) return;
+            for (const e of log) {
+                await dbDelete(e.id + '_trunk');
+                await dbDelete(e.id + '_cabin');
+            }
             log = [];
             persistLog();
-            renderLog();
+            await renderLog();
             showToast('Журнал очищен');
         }
 
@@ -448,13 +657,24 @@
             toastTimer = setTimeout(() => { t.className = 'toast'; }, 2200);
         }
 
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('show');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+        }
+
         document.getElementById('brandInput').value = brand;
         document.getElementById('brandInput').addEventListener('input', (e) => {
             brand = e.target.value; localStorage.setItem(KEY_BRAND, brand);
         });
 
-        loadLog();
-        renderAll();
+        (async () => {
+            await openDB();
+            loadLog();
+            renderAll();
+        })();
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => {});
