@@ -1,4 +1,4 @@
-const CACHE_NAME = 'washcalc-v4';
+const CACHE_NAME = 'washcalc-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-2048.png', './sedan.png', './crossover.png', './jeep.png'];
 
 self.addEventListener('install', (e) => {
